@@ -1,0 +1,688 @@
+/* ==========================================================================
+   Dark Label UI — Warm Bone, Amber & Teal Editorial Theme
+   Palette: #0A0C0E ground, #101317 secondary, #EDE7DC ink, #E8913C amber, #2E6B72 teal
+   Accents strictly limited to type, dots, and 1px hairline rules (no glows/gradients/shadows).
+   ========================================================================== */
+
+:root,
+[data-bs-theme="dark"] {
+  --bg-ground: #0A0C0E;
+  --bg-secondary: #101317;
+  --bg-nav: rgba(10, 12, 14, 0.80);
+  --ink-primary: #EDE7DC;
+  --ink-secondary: #9EA5A8;
+  --ink-muted: #6C7378;
+  --accent-amber: #E8913C;
+  --accent-teal: #2E6B72;
+  --accent-danger: #D9534F;
+  --hairline: rgba(237, 231, 220, 0.13);
+  --hairline-strong: rgba(237, 231, 220, 0.28);
+  --btn-bone-bg: #EDE7DC;
+  --btn-bone-ink: #0A0C0E;
+  --code-rule: rgba(237, 231, 220, 0.05);
+
+  --bs-body-bg: var(--bg-ground);
+  --bs-body-color: var(--ink-primary);
+  --bs-card-bg: var(--bg-secondary);
+  --bs-border-color: var(--hairline);
+}
+
+[data-bs-theme="light"] {
+  --bg-ground: #EDE7DC;
+  --bg-secondary: #E4DDD0;
+  --bg-nav: rgba(237, 231, 220, 0.84);
+  --ink-primary: #0A0C0E;
+  --ink-secondary: #43494E;
+  --ink-muted: #6C7378;
+  --accent-amber: #B86516;
+  --accent-teal: #20575E;
+  --accent-danger: #B33430;
+  --hairline: rgba(10, 12, 14, 0.15);
+  --hairline-strong: rgba(10, 12, 14, 0.30);
+  --btn-bone-bg: #0A0C0E;
+  --btn-bone-ink: #EDE7DC;
+  --code-rule: rgba(10, 12, 14, 0.06);
+
+  --bs-body-bg: var(--bg-ground);
+  --bs-body-color: var(--ink-primary);
+  --bs-card-bg: var(--bg-secondary);
+  --bs-border-color: var(--hairline);
+}
+
+/* Base Surface & Typography */
+body {
+  background-color: var(--bg-ground) !important;
+  color: var(--ink-primary) !important;
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.display-face {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+code, pre, .font-monospace {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Strip generic Bootstrap shadows/glows globally */
+.shadow, .shadow-sm, .shadow-lg {
+  box-shadow: none !important;
+}
+
+hr {
+  border-color: var(--hairline) !important;
+  opacity: 1;
+}
+
+/* Fixed-feel 58px Translucent Navbar with 14px Backdrop Blur & Bottom Hairline */
+.navbar-cyber {
+  min-height: 58px;
+  background-color: var(--bg-nav) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline) !important;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.navbar-brand {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary) !important;
+  text-decoration: none;
+}
+
+.brand-dot {
+  color: var(--accent-amber) !important;
+}
+
+.navbar-cyber .nav-link {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-secondary) !important;
+  padding: 0.45rem 0.85rem;
+  transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.navbar-cyber .nav-link:hover,
+.navbar-cyber .nav-link:focus-visible {
+  color: var(--accent-amber) !important;
+}
+
+.navbar-cyber .nav-link.active {
+  color: var(--ink-primary) !important;
+}
+
+.navbar-cyber .nav-link.active::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-amber);
+  display: inline-block;
+}
+
+.nav-pill-btn {
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  padding: 0.42rem 1rem !important;
+}
+
+/* Surfaces & Cards (Flat Secondary Ground + Hairline Rules) */
+.card.card-cyber,
+.card-cyber {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 4px !important;
+  color: var(--ink-primary) !important;
+}
+
+.card-elevated {
+  background-color: var(--bg-ground) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 4px !important;
+  color: var(--ink-primary) !important;
+}
+
+.label-icon-box {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-amber);
+  background: transparent;
+}
+
+/* Typography Labels */
+.form-label,
+.meta-label,
+.label-caps {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--ink-secondary) !important;
+}
+
+/* Accent Type, Dots & Rules (Never Filled Areas) */
+.text-info,
+.text-accent-amber {
+  color: var(--accent-amber) !important;
+}
+
+.text-accent-teal {
+  color: var(--accent-teal) !important;
+}
+
+.text-light {
+  color: var(--ink-primary) !important;
+}
+
+.text-secondary {
+  color: var(--ink-secondary) !important;
+}
+
+.text-muted-label {
+  color: var(--ink-muted) !important;
+}
+
+.text-success {
+  color: var(--accent-teal) !important;
+}
+
+[data-bs-theme="dark"] .text-success {
+  color: #4aa3ad !important;
+}
+
+.text-warning {
+  color: var(--accent-amber) !important;
+}
+
+.text-danger {
+  color: var(--accent-danger) !important;
+}
+
+.accent-dot-amber,
+.accent-dot-teal {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.accent-dot-amber { background-color: var(--accent-amber); }
+.accent-dot-teal { background-color: var(--accent-teal); }
+
+/* Strip subtle filled info/warning backgrounds in favor of hairlines */
+.bg-dark,
+.bg-secondary-subtle,
+.bg-info-subtle,
+.bg-warning-subtle,
+.bg-success-subtle,
+.bg-danger-subtle {
+  background-color: transparent !important;
+  border: 1px solid var(--hairline) !important;
+  color: var(--ink-primary) !important;
+}
+
+.bg-info,
+.bg-success {
+  background-color: transparent !important;
+  border: 1px solid var(--hairline-strong) !important;
+  color: var(--ink-primary) !important;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+  background-color: var(--bg-ground) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 4px !important;
+  font-size: 13.5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-ground) !important;
+  color: var(--ink-primary) !important;
+  border-color: var(--accent-amber) !important;
+  box-shadow: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--ink-muted) !important;
+  opacity: 0.9;
+}
+
+.form-check-input {
+  background-color: var(--bg-ground);
+  border-color: var(--hairline-strong);
+}
+
+.form-check-input:checked {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1.5px solid var(--accent-amber) !important;
+  outline-offset: 2px;
+}
+
+/* Editorial Buttons (Bone Pill / Hairline Outline) */
+.btn {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-radius: 999px;
+  padding: 0.52rem 1.15rem;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-sm {
+  font-size: 10.5px;
+  padding: 0.36rem 0.85rem;
+}
+
+.btn-info,
+.btn-label-primary {
+  background-color: var(--btn-bone-bg) !important;
+  border: 1px solid var(--btn-bone-bg) !important;
+  color: var(--btn-bone-ink) !important;
+}
+
+.btn-info:hover,
+.btn-label-primary:hover {
+  background-color: transparent !important;
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+}
+
+.btn-success {
+  background-color: transparent !important;
+  border: 1px solid var(--accent-teal) !important;
+  color: var(--ink-primary) !important;
+}
+
+.btn-success:hover {
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+}
+
+.btn-outline-info,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-danger {
+  background-color: transparent !important;
+  border: 1px solid var(--hairline-strong) !important;
+  color: var(--ink-primary) !important;
+}
+
+.btn-outline-info:hover,
+.btn-outline-secondary:hover,
+.btn-outline-success:hover {
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+}
+
+.btn-outline-danger {
+  color: var(--accent-danger) !important;
+  border-color: rgba(217, 83, 79, 0.45) !important;
+}
+
+.btn-outline-danger:hover {
+  border-color: var(--accent-danger) !important;
+  color: var(--ink-primary) !important;
+}
+
+/* Input group show-password button stays rectangular cleanly */
+.input-group .btn {
+  border-radius: 0 4px 4px 0 !important;
+  padding: 0.4rem 0.8rem;
+}
+
+/* Tabs & Pills (Hairline Underline / Rule Accents) */
+.nav-tabs {
+  border-bottom: 1px solid var(--hairline) !important;
+  gap: 0.5rem;
+}
+
+.nav-tabs .nav-link {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  color: var(--ink-secondary) !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  padding: 0.65rem 0.9rem;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--accent-amber) !important;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--ink-primary) !important;
+  border-bottom: 2px solid var(--accent-amber) !important;
+}
+
+.nav-pills .nav-link {
+  background: transparent !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 999px !important;
+  color: var(--ink-secondary) !important;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 1rem;
+}
+
+.nav-pills .nav-link:hover {
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+}
+
+.nav-pills .nav-link.active {
+  border-color: var(--accent-amber) !important;
+  color: var(--accent-amber) !important;
+}
+
+/* Hairline Tables */
+.table-cyber {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink-primary);
+  --bs-table-border-color: var(--hairline);
+  --bs-table-hover-bg: rgba(237, 231, 220, 0.03);
+}
+
+.table-cyber thead th {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline) !important;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.table-cyber tbody td {
+  border-bottom: 1px solid var(--hairline) !important;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* Editorial Hairline Badges (Type + Dot / Rule Only) */
+.badge {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.35em 0.75em;
+  background-color: transparent !important;
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+}
+
+.badge-sev-Critical { border-color: var(--accent-danger) !important; color: var(--accent-danger) !important; }
+.badge-sev-High { border-color: var(--accent-amber) !important; color: var(--accent-amber) !important; }
+.badge-sev-Medium { border-color: #c89d47 !important; color: #c89d47 !important; }
+.badge-sev-Low { border-color: var(--accent-teal) !important; color: #5eb0ba !important; }
+.badge-sev-Informational { border-color: var(--hairline) !important; color: var(--ink-muted) !important; }
+
+[data-bs-theme="light"] .badge-sev-Low { color: var(--accent-teal) !important; }
+[data-bs-theme="light"] .badge-sev-Medium { color: #8c6414 !important; }
+
+/* Score Gauge (Flat Ring Rule) */
+.score-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-ground);
+  border: 1.5px solid var(--hairline);
+  color: var(--ink-primary);
+}
+
+.score-circle .fs-3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+}
+
+.score-circle.score-good { border-color: var(--accent-teal); }
+.score-circle.score-fair { border-color: var(--accent-amber); }
+.score-circle.score-bad { border-color: var(--accent-danger); }
+
+/* Code Viewer & Blocks */
+.code-viewer {
+  background-color: var(--bg-ground);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color: var(--ink-primary);
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.84rem;
+  max-height: 480px;
+  overflow: auto;
+  padding: 8px 0;
+}
+
+.code-line {
+  display: flex;
+  padding: 0 12px;
+  line-height: 23px;
+  white-space: pre;
+  border-bottom: 1px solid var(--code-rule);
+}
+
+.code-line-num {
+  min-width: 40px;
+  color: var(--ink-muted);
+  user-select: none;
+  margin-right: 14px;
+  text-align: right;
+  padding-right: 10px;
+  border-right: 1px solid var(--hairline);
+}
+
+.code-line.sev-Critical { border-left: 2px solid var(--accent-danger); }
+.code-line.sev-High { border-left: 2px solid var(--accent-amber); }
+.code-line.sev-Medium { border-left: 2px solid #c89d47; }
+.code-line.sev-Low { border-left: 2px solid var(--accent-teal); }
+
+pre.code-block {
+  background-color: var(--bg-ground);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 12px;
+  color: var(--ink-primary);
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.83rem;
+  overflow-x: auto;
+  margin-bottom: 0;
+}
+
+/* Chat Panel */
+.chat-messages {
+  max-height: 340px;
+  overflow-y: auto;
+  background-color: var(--bg-ground);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 14px;
+}
+
+.chat-bubble-user {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--hairline-strong);
+  border-left: 2px solid var(--accent-amber);
+  color: var(--ink-primary);
+  border-radius: 4px;
+  padding: 9px 14px;
+  max-width: 82%;
+  margin-left: auto;
+}
+
+.chat-bubble-assistant {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--accent-teal);
+  color: var(--ink-primary);
+  border-radius: 4px;
+  padding: 10px 14px;
+  max-width: 90%;
+}
+
+.beginner-box {
+  background-color: var(--bg-ground);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--accent-amber);
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+/* Review Header Action Toggle Pill & Hairline Metadata Row */
+.beginner-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 36px;
+  padding: 0.38rem 0.95rem;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  user-select: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.beginner-toggle-btn:hover,
+.beginner-toggle-btn.is-active {
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.beginner-toggle-btn .form-check-input {
+  margin: 0 !important;
+  float: none !important;
+  cursor: pointer;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 14px;
+  border-right: 1px solid var(--hairline);
+}
+
+.meta-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.meta-item code {
+  color: var(--accent-amber);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.meta-item:last-child {
+  border-right: none;
+}
+
+@media (max-width: 767.98px) {
+  .meta-item {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    width: 100%;
+    padding: 8px 4px;
+  }
+  .meta-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Alerts (Hairline + Accent Rule Only) */
+.alert {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 4px !important;
+  color: var(--ink-primary) !important;
+}
+
+.alert-danger { border-left: 2px solid var(--accent-danger) !important; }
+.alert-success { border-left: 2px solid var(--accent-teal) !important; }
+.alert-warning { border-left: 2px solid var(--accent-amber) !important; }
+
+/* Hairline Label Footer Strip */
+.label-footer {
+  border-top: 1px solid var(--hairline);
+  padding: 1rem 1.5rem;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
